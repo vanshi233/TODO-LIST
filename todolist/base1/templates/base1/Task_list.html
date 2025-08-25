@@ -1,0 +1,31 @@
+{% if request.user.is_authenticated %}
+<p>{{request.user}}</p>
+<form method="POST" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+{% else %}
+<a href="{% url 'login' %}">Login</a>
+{% endif %}
+
+<hr>
+<h1>To Do List {{colour}}</h1>
+<a href="{% url 'task-create' %}">add task</a>
+
+<table> 
+    <tr>
+        <th><h2>Item</h2></th>
+        <th></th> <!--create Item--> 
+    </tr>
+    {% for task in Task %}<!--this is a for loop that iterate each task inside the object list-->
+    <tr>
+      <td>{{task.title}}</td> <!--hr jo task create hoga wo eske andr jaayega new row mein-->
+      <td><a href="{% url 'task' task.id %}">View</a></td>
+      <td><a href="{% url 'task-update' task.id %}">Edit</a></td>
+      <td><a href="{% url 'task-delete' task.id %}">Delete Task</a></td>
+
+
+    </tr>
+    {% empty %}<!--this means when object list is empty-->
+    <h3>No items in list</h3><!--this show no item if list is empty-->
+    {% endfor %}<!--this ends the for loop-->
+</table>
